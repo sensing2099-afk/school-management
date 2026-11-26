@@ -1,0 +1,102 @@
+/* ===== Khmer fonts (bundled, works offline) ===== */
+@font-face{font-family:"Battambang";src:url(../vendor/fonts/battambang-khmer-400-normal.woff2) format("woff2");font-weight:400;unicode-range:U+1780-17FF,U+19E0-19FF,U+200C-200D,U+25CC}
+@font-face{font-family:"Battambang";src:url(../vendor/fonts/battambang-khmer-700-normal.woff2) format("woff2");font-weight:700;unicode-range:U+1780-17FF,U+19E0-19FF,U+200C-200D,U+25CC}
+@font-face{font-family:"Battambang";src:url(../vendor/fonts/battambang-latin-400-normal.woff2) format("woff2");font-weight:400;unicode-range:U+0000-00FF}
+@font-face{font-family:"Battambang";src:url(../vendor/fonts/battambang-latin-700-normal.woff2) format("woff2");font-weight:700;unicode-range:U+0000-00FF}
+@font-face{font-family:"Moul";src:url(../vendor/fonts/moul-khmer-400-normal.woff2) format("woff2");font-weight:400}
+
+:root{
+  --brand:#1f4e79; --brand-2:#2e75b6; --accent:#c9a227; --ink:#1d2733; --muted:#6b7785;
+  --paper:#f4f6f9; --line:#dfe4ea; --ok:#1e7f4f; --bad:#b3261e;
+  --bs-body-font-family:"Khmer OS Battambang","Battambang","Khmer OS Siemreap",system-ui,sans-serif;
+  --bs-primary:#1f4e79; --bs-primary-rgb:31,78,121; --bs-link-color:#1f4e79;
+}
+body{background:var(--paper);color:var(--ink);font-size:.93rem;line-height:1.75}
+.moul,h1.page-title{font-family:"Khmer OS Muol Light","Moul",serif;font-weight:400;letter-spacing:0}
+.btn-primary{--bs-btn-bg:var(--brand);--bs-btn-border-color:var(--brand);--bs-btn-hover-bg:#173d60;--bs-btn-hover-border-color:#173d60}
+.btn-outline-primary{--bs-btn-color:var(--brand);--bs-btn-border-color:var(--brand);--bs-btn-hover-bg:var(--brand);--bs-btn-hover-border-color:var(--brand)}
+
+/* ===== Shell ===== */
+.app{display:flex;min-height:100vh}
+.sidebar{width:250px;flex:0 0 250px;background:var(--brand);color:#dbe7f3;position:sticky;top:0;height:100vh;overflow-y:auto}
+.sidebar .brand{padding:1rem 1.1rem;border-bottom:1px solid rgba(255,255,255,.12);display:flex;gap:.6rem;align-items:center}
+.sidebar .brand .logo{width:38px;height:38px;border-radius:8px;background:var(--accent);color:#1f2a36;display:grid;place-items:center;font-weight:700}
+.sidebar .brand small{display:block;color:#a9c1d9;font-size:.74rem;line-height:1.3}
+.sidebar .nav-section{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:#8fb0cf;padding:.9rem 1.1rem .3rem}
+.sidebar a.nav-link{color:#dbe7f3;padding:.42rem 1.1rem;display:flex;gap:.6rem;align-items:center;border-left:3px solid transparent}
+.sidebar a.nav-link:hover{background:rgba(255,255,255,.06);color:#fff}
+.sidebar a.nav-link.active{background:rgba(255,255,255,.1);border-left-color:var(--accent);color:#fff}
+.main{flex:1;min-width:0}
+.topbar{background:#fff;border-bottom:1px solid var(--line);padding:.55rem 1.25rem;display:flex;gap:.75rem;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:20}
+.topbar .form-select{width:auto;min-width:150px}
+.content{padding:1.25rem}
+.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
+h1.page-title{font-size:1.25rem;margin:0;color:var(--brand)}
+.card{border:1px solid var(--line);border-radius:10px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.card-header{background:#fff;border-bottom:1px solid var(--line);font-weight:700}
+
+/* ===== Stats ===== */
+.stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:.85rem 1rem;height:100%}
+.stat .label{color:var(--muted);font-size:.8rem}
+.stat .value{font-size:1.6rem;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+.stat .sub{font-size:.78rem;color:var(--muted)}
+.stat.accent{border-top:3px solid var(--brand-2)}
+
+/* ===== Tables / grids ===== */
+.table{--bs-table-striped-bg:#f7f9fb;font-size:.88rem}
+.table th{white-space:nowrap;background:#eef3f8;color:#25384b;font-weight:700}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.grid-wrap{overflow:auto;max-height:72vh;border:1px solid var(--line);border-radius:8px;background:#fff}
+.grid{border-collapse:separate;border-spacing:0;font-size:.85rem;min-width:100%}
+.grid th,.grid td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:.25rem .35rem;white-space:nowrap}
+.grid thead th{position:sticky;top:0;background:#eef3f8;z-index:3;text-align:center;vertical-align:bottom}
+.grid thead tr:nth-child(2) th{top:2.1rem}
+.grid .sticky-col{position:sticky;left:0;background:#fff;z-index:2;width:2.6rem;min-width:2.6rem;max-width:2.6rem}
+.grid .sticky-col-2{position:sticky;left:2.6rem;background:#fff;z-index:2;min-width:9.5rem}
+.grid thead .sticky-col,.grid thead .sticky-col-2{z-index:4;background:#eef3f8}
+.grid input.cell{width:3.3rem;border:1px solid transparent;border-radius:4px;text-align:center;padding:.1rem;background:transparent;font-variant-numeric:tabular-nums}
+.grid input.cell:focus{outline:none;border-color:var(--brand-2);background:#eef6ff}
+.grid input.cell.dirty{background:#fff7d6}
+.grid input.cell.invalid{background:#fde2e1;border-color:var(--bad)}
+.grid th.vertical{writing-mode:vertical-rl;transform:rotate(180deg);min-height:7rem;font-weight:600}
+.grid td.res{background:#f7f9fb;font-variant-numeric:tabular-nums;text-align:center}
+.grid tr:hover td{background-color:#f2f7fd}
+.att-cell{width:2.1rem;text-align:center;cursor:pointer;user-select:none}
+.att-cell.off{background:#eceff3 !important;color:#9aa5b1;cursor:not-allowed}
+.att-cell[data-code=P],.att-cell[data-code="P.P"]{background:#fff2cc;color:#7a5b00;font-weight:700}
+.att-cell[data-code=A],.att-cell[data-code="A.A"]{background:#fde2e1;color:var(--bad);font-weight:700}
+.att-cell[data-code="P.A"],.att-cell[data-code="A.P"]{background:#fbe3d0;color:#8a3d00;font-weight:700}
+.att-cell[data-code=L]{background:#dbeafe;color:#1e40af;font-weight:700}
+.pass{color:var(--ok);font-weight:700}.fail{color:var(--bad);font-weight:700}
+.badge-role{font-weight:600}
+.save-state{font-size:.85rem;color:var(--muted)}
+.photo-thumb{width:34px;height:42px;object-fit:cover;border-radius:4px;background:#e9edf2}
+
+/* ===== Login ===== */
+.login-bg{min-height:100vh;display:grid;place-items:center;background:linear-gradient(160deg,#1f4e79 0%,#2e75b6 60%,#e9eef5 60%)}
+.login-card{width:min(420px,92vw);background:#fff;border-radius:14px;box-shadow:0 20px 50px rgba(16,24,40,.25);padding:2rem}
+
+/* ===== Print (Ctrl+P → Save as PDF) ===== */
+.print-only{display:none}
+@media print{
+  @page{size:A4;margin:12mm 10mm}
+  body{background:#fff;font-size:11pt}
+  .sidebar,.topbar,.no-print,.btn,.pagination,form.filters{display:none !important}
+  .print-only{display:block}
+  .content{padding:0}.card{border:0;box-shadow:none}
+  .grid-wrap{max-height:none;overflow:visible;border:0}
+  .grid th,.grid td,.table th,.table td{border:1px solid #000 !important;color:#000}
+  .grid thead th{position:static;background:#fff !important}
+  .grid .sticky-col,.grid .sticky-col-2{position:static}
+  .grid input.cell{border:0}
+  .page-break{page-break-after:always}
+  .landscape{size:A4 landscape}
+}
+.doc-head{text-align:center;line-height:1.9}
+.doc-head .kingdom{font-family:"Khmer OS Muol Light","Moul",serif;font-size:1.05rem}
+.doc-head .flourish{letter-spacing:.3em;color:#333}
+.doc-left{font-family:"Khmer OS Muol Light","Moul",serif;font-size:.85rem;line-height:1.9}
+.doc-title{font-family:"Khmer OS Muol Light","Moul",serif;text-align:center;font-size:1.1rem;margin:.6rem 0}
+.signature{display:flex;justify-content:space-between;margin-top:1.5rem;text-align:center}
+.signature div{min-width:40%}
+@media (max-width: 900px){.sidebar{position:fixed;left:-260px;z-index:50;transition:left .2s}.sidebar.open{left:0}}

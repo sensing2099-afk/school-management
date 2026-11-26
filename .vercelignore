@@ -1,0 +1,9 @@
+/vendor
+/node_modules
+.env
+/storage/logs/*
+/storage/framework/views/*
+/database/database.sqlite
+/public/storage
+composer.ccr.json
+composer.ccr.lock
