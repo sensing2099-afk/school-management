@@ -7,10 +7,19 @@
  *  - In DEMO_MODE the pre-built SQLite demo database is copied to /tmp on cold start.
  */
 if (! getenv('APP_KEY')) {
-    http_response_code(500);
-    header('Content-Type: text/html; charset=utf-8');
-    echo '<h2 style="font-family:sans-serif">APP_KEY មិនទាន់កំណត់</h2><p style="font-family:sans-serif">Vercel → Project → Settings → Environment Variables → បន្ថែម <b>APP_KEY</b> (មើល DEPLOY-VERCEL.md) រួច Redeploy។</p>';
-    exit;
+    // Demo convenience: no APP_KEY set in Vercel → derive a stable key from this
+    // project's private ID (not in the repository). For real data, set your own APP_KEY.
+    $seed = getenv('VERCEL_PROJECT_ID');
+    if ($seed && filter_var(getenv('DEMO_MODE'), FILTER_VALIDATE_BOOLEAN)) {
+        $key = 'base64:'.base64_encode(hash('sha256', 'school-management-demo|'.$seed.'|'.getenv('VERCEL_GIT_REPO_ID'), true));
+        putenv("APP_KEY=$key");
+        $_ENV['APP_KEY'] = $_SERVER['APP_KEY'] = $key;
+    } else {
+        http_response_code(500);
+        header('Content-Type: text/html; charset=utf-8');
+        echo '<h2 style="font-family:sans-serif">APP_KEY មិនទាន់កំណត់</h2><p style="font-family:sans-serif">Vercel → Project → Settings → Environment Variables → បន្ថែម <b>APP_KEY</b> (មើល DEPLOY-VERCEL.md) រួច Redeploy។</p>';
+        exit;
+    }
 }
 
 $db = getenv('DB_DATABASE') ?: '/tmp/demo.sqlite';

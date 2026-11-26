@@ -12,7 +12,7 @@
 3. ចូល https://vercel.com/new → **Import** Repository នោះ។
    - Framework Preset: **Other**
    - Build Command / Output Directory: ទុកទទេ
-4. មុនចុច Deploy បើក **Environment Variables** ហើយបន្ថែម ១ ប៉ុណ្ណោះ៖
+4. (ស្រេចចិត្ត ក្នុងរបៀបសាកល្បង) បើក **Environment Variables** ហើយបន្ថែម — បើមិនបន្ថែម ប្រព័ន្ធបង្កើត key ពី Project ID ដោយស្វ័យប្រវត្តិ។ សម្រាប់ទិន្នន័យពិត ត្រូវតែបន្ថែម៖
 
    | Name | Value |
    |---|---|
