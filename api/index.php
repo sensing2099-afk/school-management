@@ -27,4 +27,9 @@ if ((getenv('DB_CONNECTION') ?: 'sqlite') === 'sqlite' && ! is_file($db)) {
     @copy(__DIR__.'/../database/demo/demo.sqlite', $db);
 }
 
-require __DIR__.'/../public/index.php';
+// Boot Laravel directly (public/index.php is excluded from the Vercel upload so
+// it can never be served as a static file — see .vercelignore)
+define('LARAVEL_START', microtime(true));
+require __DIR__.'/../vendor/autoload.php';
+$app = require_once __DIR__.'/../bootstrap/app.php';
+$app->handleRequest(Illuminate\Http\Request::capture());

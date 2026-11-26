@@ -7,3 +7,5 @@
 /public/storage
 composer.ccr.json
 composer.ccr.lock
+/public/index.php
+/public/.htaccess
